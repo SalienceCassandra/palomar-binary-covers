@@ -1,0 +1,47 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"nanoda":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 18756 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "export_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "config":
+  {"theorem_names":
+   ["K44.spectral_criterion",
+    "K44.even_admissible",
+    "K44.maximum_rank",
+    "K44.even_finrank",
+    "K44.unique_maximum_rank",
+    "K44.even_card",
+    "K44.pairwise_does_not_suffice",
+    "K44.bound_attained",
+    "K44.passing_card",
+    "K44.failure_iff",
+    "K44.admissible_iff",
+    "K44.extremal_classification"],
+   "solution_module": "Solution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "external_kernels":
+   {"nanoda": ["nanoda_bin"], "con-ron": ["con-ron", "--jobs=2", "--verified"]},
+   "definition_names": [],
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "accepted"}

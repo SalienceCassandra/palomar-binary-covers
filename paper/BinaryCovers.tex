@@ -1,0 +1,219 @@
+\input{common}
+\newcommand{\shorttitle}{Elementary-abelian Ramanujan covers}
+\title{The unique maximum-rank binary Ramanujan cover of \(K_{4,4}\) and its complete spectrum}
+\author{Cassandra Gustafson\\Independent researcher}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\status
+\begin{abstract}
+For the labelled base $K_{4,4}$, a connected regular Ramanujan cover with elementary-abelian $2$-group of deck transformations has at most $256$ sheets. We prove that equality holds for exactly one covering projection up to equivalence. Its character space is the even hyperplane of the nine normalized chord signs. A row-multiplicity argument shows that the only signings exceeding the bound are the balanced signing and the sixteen single-edge flips, up to vertex switching. Counting configurations in two orthogonal row bases gives the full characteristic polynomial of the $2{,}048$-vertex extremizer. The new eigenvalues $\pm\sqrt{12}$ each have multiplicity $24$. We count admissible subspaces in every dimension, including $39{,}475$ planes, and show why testing all pairs of generators can miss an obstruction in rank three. Independent exact computations extend the signing census to $K_{3,3}$ and $K_{5,5}$.
+\end{abstract}
+\keywords{Ramanujan graphs; voltage graphs; elementary-abelian covers; signed adjacency; exact spectral certificates}
+\msc{05C50, 05C75, 05C22}
+\section{Introduction}
+A connected $d$-regular bipartite graph is Ramanujan when every adjacency eigenvalue other than $\pm d$ has magnitude at most $2\sqrt{d-1}$. Hall, Puder and Sawin \cite{hps} establish existence results for graph coverings of prescribed degree. Requiring the deck group to be elementary abelian of exponent two makes the choice of characters a linear problem. Every nonzero linear combination of character masks must pass the spectral test at once. We determine the largest such space over $K_{4,4}$.
+
+The distinction between a signing and a space of signings matters here. Lv and Yuan \cite[Fig.~4 and Table~1]{lv} exhibit ten switching-isomorphism types of $K_{4,4}$, allowing base relabelling. We keep all $512$ labelled switching classes because addition requires a common edge set. Kuzman \cite{kuzman} treats minimal elementary-abelian covers for odd primes with specified automorphism lifting properties. We impose a spectral condition in characteristic two and allow every base symmetry to be broken. Extremal results on individual unbalanced signed bipartite graphs \cite{conde} address a related spectral question.
+
+The maximum and its spectrum below follow without exhaustive search. The integer checks provide independent certificates, including a larger example in which a single-edge description is insufficient. The relation between lift spectra and characters follows the standard decomposition in \cite{ackm,dfps}.
+\section{Signings and voltage characters}
+Orient all edges of $K_{d,d}$ from left to right. A signing assigns an element of $\{\pm1\}$ to each edge. Vertex switching multiplies each entry $B_{ij}$ of the signed bipartite block by $a_i b_j$ with $a_i,b_j\in\{\pm1\}$. The edges in the first row and first column form a spanning tree. Switching makes them all positive, uniquely at the level of sign matrices: any remaining switching preserving them has $a_i=b_j$ equal to the same sign. Thus the normalized signings are indexed by masks
+\[
+ m=\sum_{i,j=0}^{d-2}m_{ij}2^{(d-1)i+j},\qquad
+ B(m)_{i+2,j+2}=(-1)^{m_{ij}},
+\]
+with all other entries $1$. There are $2^{(d-1)^2}$ masks.
+\begin{lemma}\label{lem:psd}
+A normalized signing is admissible precisely when
+\[
+ D(m)=4(d-1)I_d-B(m)B(m)^T\succeq0.
+\]
+This can be decided over the integers by testing every principal minor of $D(m)$.
+\end{lemma}
+\begin{proof}
+The adjacency matrix $\left(\begin{smallmatrix}0&B\\B^T&0\end{smallmatrix}\right)$ has eigenvalues $\pm\sigma_j(B)$ by singular value decomposition, including zeros with multiplicity. Their magnitudes are bounded by $2\sqrt{d-1}$ precisely when $D\succeq0$. A real symmetric matrix is positive semidefinite iff all principal minors are nonnegative. For completeness, necessity follows by restriction. Sufficiency follows because $\det(tI+D)$ has coefficients equal to sums of principal minors, hence is strictly positive for $t>0$ and cannot have a positive root arising from a negative eigenvalue.
+\end{proof}
+
+Let $A=\F_2^r$ act as the deck group. After tree normalization a voltage assignment is specified by $b=(d-1)^2$ vectors $v_{ij}\in A$. The lift has vertices $(i,a)$ over each base vertex, with right endpoint fibre label $a+v_{ij}$. It is connected iff the voltages span $A$: traversals of fundamental cycles generate exactly the reachable subgroup. Characters $\chi_\ell(a)=(-1)^{\ell(a)}$ for $\ell\in A^*$ yield independent invariant Fourier blocks. Define
+\[
+ \Phi:A^*\longrightarrow\F_2^b,\quad
+ \Phi(\ell)=(\ell(v_{ij}))_{ij}.
+\]
+Connectivity is equivalent to injectivity. The new spectrum is the union of the signed adjacency spectra of all nonzero masks in $U=\Phi(A^*)$. Every isomorphism over the labelled base conjugates the full deck actions. Indeed a deck transformation is determined by the image of one point in a connected cover, and the given action is already transitive on each fibre. After a translation fixes the origins over one vertex, tree normalization identifies the same linear change of coordinates on every fibre. Conversely every $r$-dimensional subspace $U$ gives such a cover by choosing the rows of the voltage-coordinate matrix to be a basis of $U$; a change of basis is a deck relabelling. Thus connected elementary-abelian covers up to projection equivalence are parameterized by subspaces, and admissibility is the condition $U\setminus\{0\}\subseteq\mathcal G_d$, where $\mathcal G_d$ is the set of good masks.
+\section{A row criterion and a finite census}
+\begin{theorem}[The four-by-four threshold]\label{rows}
+A signing of $K_{4,4}$ exceeds the Ramanujan threshold exactly when it is switching-equivalent, with the base fixed, to the all-positive signing or to a signing with one negative edge.
+\end{theorem}
+\begin{proof}
+Normalize the first row and column. Each row lies in $\{1\}\times\{\pm1\}^3$. Divide these eight types according to the parity of their negative entries. Two distinct types of the same parity are orthogonal. Types of opposite parity have inner product $\pm2$.
+
+Let $G=BB^T$. When no type occurs more than twice, every row of $G$ has absolute sum at most $4+4+2+2=12$ (at most $10$ for a singleton). Thus its spectral radius is at most $12$. Four identical rows give the balanced mask with top eigenvalue $16$. For three copies of one row and a singleton, compress onto the normalized indicator vectors of these two groups. The other two eigenvalues vanish. For row inner product $c$ the compression is
+\[
+ \begin{pmatrix}12&\sqrt3 c\\\sqrt3 c&4\end{pmatrix}.
+\]
+Its top eigenvalue is $12$ when $c=0$ and $8+2\sqrt7>12$ for $|c|=2$.
+
+In the latter case, switching columns makes the three copies positive. The singleton has one or three negative entries, and switching its vertex if necessary leaves just one. Conversely, normalizing a single negative edge produces exactly the indicated three-plus-one pattern. The nine interior edges give unit masks, the six tree edges away from the corner give complete interior rows or columns, and the corner gives the all-ones mask. These sixteen masks are distinct.
+\end{proof}
+
+\begin{remark}
+The row-sum proof also supplies short certificates for individual masks. In the exceptional three-plus-one case choose signs agreeing on the three equal rows and aligning the singleton with them. For this vector $v$, $v^TGv=52>12\|v\|^2=48$. The zero mask gives $64>48$ on the constant vector.
+\end{remark}
+
+\begin{theorem}\label{thm:enum}
+The numbers of good masks for $d=3,4,5$ are as follows.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$d$&All masks&Admissible&Rejected\\\midrule
+3&16&15&1\\
+4&512&495&17\\
+5&65,536&63,610&1,926\\\bottomrule
+\end{tabular}
+\end{center}
+For $d=4$, the rejected set is exactly
+\[
+\begin{split}
+ \mathcal B=\{&0,1,2,4,7,8,16,32,56,64,73,128,146,\\
+ &256,292,448,511\}.
+\end{split}
+\]
+\end{theorem}
+\begin{proof}
+Theorem \ref{rows} proves the middle row directly. For all three sizes the following algorithm is an exact finite certificate. The determinant uses the Leibniz formula, so neither a tolerance nor eigenvalue approximation enters the decision. The principal-minor implementation evaluates it in batches. A second implementation expands the shifted polynomial by signed permutations.
+\begin{enumerate}
+\item For each $m=0,\ldots,2^{(d-1)^2}-1$, build $B(m)$ as in Section 2.
+\item Form $D=4(d-1)I-BB^T$. For each nonempty $I\subseteq\{1,\ldots,d\}$ compute
+\[
+ \Delta_I=\sum_{\pi\in S_I}\operatorname{sgn}(\pi)
+               \prod_{i\in I}D_{i,\pi(i)}.
+\]
+\item Record $m$ as rejected iff at least one $\Delta_I<0$.
+\end{enumerate}
+The output is the tabulated counts and the explicitly listed set. Lemma \ref{lem:psd} proves correctness for each mask; the loops cover every class exactly once. Integer bounds are small: all entries have magnitude at most $3d-4\le11$, and $5!11^5<2^{63}$. The independent shifted-polynomial and principal-minor tests agree on the entire domain of 66,064 signings.
+\end{proof}
+\begin{proposition}[Structure at order five]\label{five}
+The $1{,}926$ rejected masks at $d=5$ have representatives with the following negative supports, counted as labelled switching classes.
+\[
+\begin{array}{lr}
+\text{empty}&1\\
+\text{one edge}&25\\
+\text{two edges}&300\\
+\text{a path of length three}&400\\
+\text{a path of length two and a disjoint edge}&1{,}200
+\end{array}
+\]
+The $1{,}150$ boundary masks split into $600$ three-edge matchings, $100$ four-cycles and $450$ pairs of vertex-disjoint two-edge paths with centres on opposite sides, listed by minimum negative support.
+\end{proposition}
+\begin{proof}
+Represent a support by five binary row vectors $e_i$ of length five. Fix the first column switch to zero, which loses no possibilities because complementing every row and column switch leaves the support unchanged. For each of the $16$ remaining column choices $c$, replace $e_i+c$ by its complement exactly when its weight exceeds two. The row minimum is unique because five is odd. Retain all supports of minimum total weight over the column choices. At a minimum each vertex has negative degree at most two, since otherwise switching it lowers the weight.
+
+The exact certificate enumerates the $65{,}536$ normalized masks. For each it computes these minimum supports and the shifted polynomial of Lemma~\ref{lem:psd}. A negative coefficient means rejection. If all coefficients are nonnegative, zero constant term means equality. Sorting the minimum supports by component type gives the five rejected rows and the three boundary types stated above. The two path counts in the rejected set are $4\binom52^2=400$ and $2\cdot5\binom52\cdot4\cdot3=1{,}200$. There are $\binom53^2 3!=600$ matchings and $\binom52^2=100$ four-cycles. For the opposite-centre type there are $25\binom42^2=900$ raw supports. The enumeration finds two minimum supports per such mask, giving $450$ classes. The same-side type passes strictly.
+
+For a check on the partition, group the masks by adjacent row swaps, adjacent column swaps and transposition, renormalizing after each generator. This gives $30$ orbits. The complete orbit and membership tables in the supplement record the common polynomial, minimum weight and support types, checked on every member.
+\end{proof}
+\section{The maximum-rank cover}
+\begin{theorem}\label{thm:max}
+For $K_{4,4}$ the unique maximum-dimensional admissible subspace of $\F_2^9$ is
+\[
+ U_0=\{m\in\F_2^9: \textstyle\sum_i m_i=0\}.
+\]
+Its dimension is eight. The associated connected cover has 256 sheets and 2,048 vertices.
+\end{theorem}
+\begin{proof}
+By Theorem \ref{rows}, the sixteen nonzero rejected masks are the normalized single-edge flips (nine coordinate masks, three row triples, three column triples, and the all-ones mask). Each has odd Hamming weight, so $U_0\setminus\{0\}$ is admissible. The full nine-dimensional space is not admissible. An eight-dimensional subspace is the kernel of a nonzero linear functional $m\mapsto c\cdot m$. Each standard basis vector $e_i$ is rejected by Theorem \ref{thm:enum}, hence must lie outside the kernel. Therefore $c_i=1$ for all nine coordinates, proving uniqueness. The voltage construction in Section 2 produces a connected cover; its old spectrum is that of $K_{4,4}$, namely $4,-4,0^{(6)}$, so all nontrivial eigenvalues satisfy the Ramanujan bound.
+\end{proof}
+An explicit voltage assignment is obtained by taking the first eight chord voltages to be the standard basis of $\F_2^8$ and the ninth to be their sum. Its dual image is $U_0$. This makes the construction reproducible without a search over covers.
+
+A distinct question is inclusion maximality. Mask 11 has odd weight and is good; its one-dimensional span extends, by finiteness, to an inclusion-maximal admissible subspace not equal to $U_0$. Consequently the uniqueness in Theorem \ref{thm:max} cannot be strengthened to uniqueness of inclusion-maximal subspaces.
+\section{Full characteristic polynomial}
+For each $m\in U_0\setminus\{0\}$ let $p_m(x)=\det(xI-B(m)B(m)^T)$. \begin{theorem}[Character multiplicities]\label{inventory}
+The nontrivial characters have the following Gram polynomials.
+\begin{center}
+\begin{tabular}{lr}\toprule
+$p_m(x)$&Multiplicity among characters\\\midrule
+$x^2(x-12)(x-4)$&24\\
+$x(x-4)(x^2-12x+16)$&72\\
+$x^2(x-8)^2$&9\\
+$x(x-8)(x-4)^2$&72\\
+$(x^2-8x+8)^2$&72\\
+$(x-4)^4$&6\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Mask parity is the sum of the row parities. The first row is fixed even, so there are either zero or two odd rows. With all rows even there are $4^3=64$ ordered choices. Excluding the balanced one, the row multiplicity patterns $(3,1),(2,2),(2,1,1),(1,1,1,1)$ have counts $12,9,36,6$. Indeed choose which positions are equal and inject the distinct labels into the four even types, keeping the first fixed. A type occurring $h$ times contributes the nonzero eigenvalue $4h$.
+
+With two odd rows there are three choices for the other even position. Holding it fixed, there are $4$ choices of its row type and $4^2$ ordered odd choices. Both pairs repeat in $12$ of the $192$ cases overall. Compression to the two constant directions gives diagonal $8,8$ and off-diagonal $\pm4$, with eigenvalues $12,4$. Exactly one pair repeats in $3(4\cdot3+3\cdot4)=72$ cases. After removing one zero direction the compression has diagonal $8,4,4$. The two singletons are orthogonal, each coupling to the repeated type by $\pm2\sqrt2$. One eigenvalue is $4$ and the remaining two satisfy $x^2-12x+16=0$.
+
+In the remaining $108$ cases both pairs are distinct. In parity order the Gram matrix has diagonal blocks $4I_2$ and off-diagonal block $2H$ for a sign matrix $H$ of size two. Fix the even pair. Across all four odd types, the signs of the two inner products agree twice and disagree twice. Indeed the odd rows divided by two form an orthonormal basis and the two chosen even rows are orthogonal. Of the twelve ordered distinct odd pairs, four therefore give rank one and eight rank two. In the $36$ rank-one cases the singular values of $2H$ are $4,0$ and in the other $72$ they are both $2\sqrt2$. Adding and subtracting these values from $4$ gives the last contributions. Combining both parity cases yields the displayed multiplicities.
+\end{proof}
+
+The characteristic polynomial of the 2,048-vertex adjacency matrix is therefore
+\[
+ \boxed{\det(uI-A)=u^6(u^2-16)\prod_{j=1}^6 p_j(u^2)^{f_j}},
+\]
+where $(p_j,f_j)$ are the rows of the table. Its degree is $8+255\cdot8=2048$. The largest new magnitude $\sqrt{12}$ occurs in the first row only, with each sign appearing 24 times. For example $x^2-12x+16$ has largest root $6+2\sqrt5<12$ and $x^2-8x+8$ has largest root $4+2\sqrt2<12$. This proves exact saturation of the bound. The zero multiplicity is $6+2(2\cdot24+72+2\cdot9+72)=426$.
+\section{Admissibility and extensions of subspaces}
+\begin{proposition}
+Among the 495 good masks there are 118,425 unordered pairs with good sum, giving exactly 39,475 admissible two-dimensional subspaces. Pairwise admissibility of a basis is insufficient for rank three.
+\end{proposition}
+\begin{proof}
+For $a\ne b$ in $\mathcal G_4$, the two-dimensional space is good iff $a+b$ is good. For each nonzero bad $b$ the translation $a\mapsto a+b$ partitions the space into $256$ unordered pairs. Each pair contains exactly one odd mask. Exactly $16$ pairs contain a rejected odd mask, including $\{0,b\}$, and the only rejected even mask is zero. Hence $240$ pairs of good masks have sum $b$. Subtracting the $16\cdot240$ pairs with a bad sum from $\binom{495}{2}$ leaves $118{,}425$. Each plane contributes three pairs, giving $39{,}475$.
+The independent masks $3,5,14$ have pair sums $6,13,11$, all good, whereas their total sum is 8, rejected. The nonzero total sum together with distinct nonzero masks also verifies independence. This is an exact obstruction without numerical approximation.
+\end{proof}
+\subsection{All ranks and the obstruction to extension}
+\begin{theorem}[Admissible and inclusion-maximal spaces]\label{census}
+Let $A_r$ count admissible subspaces of dimension $r$ and $M_r$ count those admitting no proper admissible extension. Then
+\begin{center}
+\begin{tabular}{r rr@{\hspace{2.6em}}r rr}
+\toprule
+$r$&$A_r$&$M_r$&$r$&$A_r$&$M_r$\\\midrule
+0&1&0&5&1,204,575&0\\
+1&495&0&6&96,403&46,440\\
+2&39,475&0&7&597&342\\
+3&630,003&0&8&1&1\\
+4&2,042,247&0&9&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Let $E=\mathcal B\setminus\{0\}$ consist of the sixteen edge masks. For $S\subseteq E$ write $j(S)=\dim\langle S\rangle$. By passage to the quotient by this span, the number of $r$-spaces containing $S$ is a Gaussian binomial. Inclusion--exclusion gives
+\[
+ A_r=\sum_{S\subseteq E}(-1)^{|S|}
+ \genfrac{[}{]}{0pt}{}{9-j(S)}{r-j(S)}_2,\qquad
+ \genfrac{[}{]}{0pt}{}{n}{k}_2=\prod_{i=0}^{k-1}\frac{2^n-2^i}{2^k-2^i}
+\]
+with the binomial zero outside $0\le k\le n$. The product counts independent ordered lists divided by ordered bases. Binary elimination on the $2^{16}$ subsets gives the table. The sum can be reproduced directly from the subset-size and rank frequencies in the supplement.
+
+Let $\pi$ be the quotient modulo an admissible subspace of codimension $q$. An extension by a new vector remains admissible exactly when its nonzero image misses $\pi(E)$. Thus maximality is equivalent to $\pi(E)$ covering every nonzero quotient vector. Necessarily $2^q-1\le16$. For $q=4$ there would be one repeated image in addition to all fifteen nonzero images. The latter sum to zero while the repeated image is nonzero. This is impossible since $\sum_{e\in E}e=0$, each interior bit occurring four times.
+
+For $q=1,2,3$ represent $\pi$ by nine nonzero columns in $\F_2^q$ arranged as a three-by-three array. The remaining seven edge images are the three row sums, the three column sums and the total sum. Prescribe the first column to be the first standard vector. Enumerate all $(2^q-1)^8$ choices for the remaining columns and retain exactly those for which the set of the sixteen images equals $\F_2^q\setminus\{0\}$. The counts for $q=1,2,3$ are respectively $1$, $684$ and $1{,}114{,}560$. Coverage forces surjectivity. Restoring the $2^q-1$ first-column choices and dividing by $|\mathrm{GL}_q(2)|=1,6,168$, respectively, counts each kernel once. This gives the asserted $M_r$. An independent reduced row echelon enumeration gives the same values.
+\end{proof}
+\section{A general fixed-base obstruction}
+For context, the following elementary estimate gives one reason to distinguish maximal finite covers from unlimited fixed-base abelian expansion (cf. \cite{ackm}).
+\begin{proposition}
+Let a connected $d$-regular base have $n$ vertices and cycle rank $b$. For a connected regular abelian cover with deck-group order $M>k^b$, where $k\ge2$ is integral, some nontrivial character sector has an eigenvalue at least
+\[
+ d-\frac{2b}{n}(1-\cos(2\pi/k))
+ \ \ge\ d-\frac{4\pi^2 b}{nk^2}.
+\]
+\end{proposition}
+\begin{proof}
+Normalize the spanning tree. Place the $M$ characters' chord-angle tuples in the $k^b$ boxes of the torus with side length $2\pi/k$. Two share a box; their quotient is a nontrivial character with every chord angle of absolute value at most $2\pi/k$. The unit constant vector on the base has Rayleigh quotient equal to $d$ minus $(2/n)$ times the sum of chord cosine deficits. Since $k\ge2$, the cosine bound is valid. The inequality $1-\cos t\le t^2/2$ completes the proof.
+\end{proof}
+For $d\ge3$ and fixed base, increasing $M$ eventually violates the Ramanujan bound. This is consistent with, not a replacement for, existing nonexpansion theory.
+\section{Scope and independent checks}
+The extremal statement concerns a connected covering projection over the labelled base with binary elementary-abelian deck group. It does not bound arbitrary covering degrees. The rank-eight conclusion uses only Theorem \ref{rows} and linear algebra. The polynomial inventory follows from the two orthogonal row bases. These proofs allow the extremal result and its full spectrum to be read independently of the machine census.
+
+The Lean development proves the real quadratic-form criterion for each of the $512$ masks, the $495$ passing count, the classification of failing masks, the extremal space and its size, a boundary witness and the three-mask obstruction. The cover correspondence, polynomial inventory and higher censuses use the arguments given here. The checks directory provides an independent integer enumeration for the three sizes, including equality and the negative supports in Proposition \ref{five}. Numerical eigenvalue computations have no role in the acceptance criterion.
+\disclosure
+\begin{thebibliography}{9}
+\bibitem{hps} C. Hall, D. Puder and W. F. Sawin, Ramanujan coverings of graphs, \emph{Advances in Mathematics} (2018). \href{https://doi.org/10.1016/j.aim.2017.10.042}{doi:10.1016/j.aim.2017.10.042}.
+\bibitem{ackm} N. Agarwal, K. Chandrasekaran, A. Kolla and V. Madan, On the expansion of group-based lifts, \emph{SIAM Journal on Discrete Mathematics} 33 (2019), 1338--1373. \href{https://doi.org/10.1137/17M1141047}{doi:10.1137/17M1141047}.
+\bibitem{dfps} C. Dalf\'o, M. A. Fiol, S. Pavl\'ikov\'a and J. \v{S}ir\'a\v{n}, Spectra and eigenspaces of arbitrary lifts of graphs, \emph{Journal of Algebraic Combinatorics} 54 (2021), 651--672. \href{https://doi.org/10.1007/s10801-021-01049-3}{doi:10.1007/s10801-021-01049-3}.
+\bibitem{kuzman} B. Kuzman, Invariant subspaces of matrix groups and elementary-abelian covers of $K_{4,4}$, \emph{Filomat} 25 (2011), 37--53. \href{https://doi.org/10.2298/FIL1104037K}{doi:10.2298/FIL1104037K}.
+\bibitem{lv} S. Lv and Z. Yuan, The smallest surface that contains all signed graphs on $K_{4,n}$, \emph{Discrete Mathematics} 341 (2018), 732--747. \href{https://doi.org/10.1016/j.disc.2017.11.007}{doi:10.1016/j.disc.2017.11.007}.
+\bibitem{conde} C. M. Conde, E. Dratman and L. N. Grippo, On the spectral radius of unbalanced signed bipartite graphs, \href{https://arxiv.org/abs/2408.07195}{arXiv:2408.07195}.
+\end{thebibliography}
+\end{document}

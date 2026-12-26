@@ -1,0 +1,7 @@
+3 16 {'reject': 1, 'strict': 15} [[0, 'reject', 1], [1, 'strict', 9], [2, 'strict', 6]]
+4 512 {'boundary': 24, 'reject': 17, 'strict': 471} [[0, 'reject', 1], [1, 'reject', 16], [2, 'boundary', 24], [2, 'strict', 72], [3, 'strict', 240], [4, 'strict', 159]]
+5 65536 {'boundary': 1150, 'reject': 1926, 'strict': 62460} [[0, 'reject', 1], [1, 'reject', 25], [2, 'reject', 300], [3, 'boundary', 600], [3, 'reject', 1600], [4, 'boundary', 550], [4, 'strict', 9600], [5, 'strict', 26820], [6, 'strict', 24240], [7, 'strict', 1800]]
+Admissible subspaces (rank 0 through 9): [1, 495, 39475, 630003, 2042247, 1204575, 96403, 597, 1, 0]
+Maximal by inclusion (rank 0 through 9): [0, 0, 0, 0, 0, 0, 46440, 342, 1, 0]
+New Gram factors: [[[1, -16, 48, 0, 0], 24], [[1, -16, 64, -64, 0], 72], [[1, -16, 64, 0, 0], 9], [[1, -16, 80, -128, 0], 72], [[1, -16, 80, -128, 64], 72], [[1, -16, 96, -256, 256], 6]]
+PASS — normalized masks, parity space, exact spectrum and binary subspace census

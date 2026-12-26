@@ -1,0 +1,13 @@
+import Solution
+#print axioms K44.spectral_criterion
+#print axioms K44.even_admissible
+#print axioms K44.maximum_rank
+#print axioms K44.even_finrank
+#print axioms K44.unique_maximum_rank
+#print axioms K44.even_card
+#print axioms K44.pairwise_does_not_suffice
+#print axioms K44.bound_attained
+#print axioms K44.passing_card
+#print axioms K44.failure_iff
+#print axioms K44.admissible_iff
+#print axioms K44.extremal_classification

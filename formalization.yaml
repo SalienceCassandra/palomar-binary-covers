@@ -1,0 +1,193 @@
+version: v0.4
+project:
+  name: Maximum binary character spaces at the Ramanujan threshold for K₄,₄
+  description: Of the 512 normalized four-by-four sign matrices, exactly 495 obey the real quadratic
+    bound BBᵀ ≤ 12I. The exceptions are the all-positive matrix and the sixteen normalized single-edge
+    changes. For binary linear spaces in the nine interior signs, requiring the inequality on every
+    nonzero element gives a unique largest space by dimension. It is the even hyperplane of dimension
+    eight and cardinality 256. We also certify attainment of equality and three masks whose singleton
+    and pair sums pass while their nonzero total fails.
+  authors:
+  - Cassandra Gustafson
+  responsible_maintainers:
+  - Cassandra Gustafson
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.SP
+  msc2020:
+  - 05C50
+  - 05C22
+  - 05C75
+sources:
+- title: The unique maximum-rank binary Ramanujan cover of K₄,₄ and its complete spectrum
+  authors:
+  - Cassandra Gustafson
+  type: paper
+  location: paper/BinaryCovers.tex, §§3–6
+  relationship: formalizes
+  note: The accompanying revised manuscript gives the informal proofs, the full context and the references.
+    Only the results in the alignment table are compared.
+- title: The smallest surface that contains all signed graphs on K4,n
+  authors:
+  - S. Lv
+  - Z. Yuan
+  type: paper
+  id: https://doi.org/10.1016/j.disc.2017.11.007
+  location: Figure 4 and Table 1
+  relationship: background
+  note: Switching-isomorphism types allow base relabelling. The present linear calculation retains
+    all labelled masks.
+- title: Spectra and eigenspaces of arbitrary lifts of graphs
+  authors:
+  - C. Dalfó
+  - M. A. Fiol
+  - S. Pavlíková
+  - J. Širáň
+  type: paper
+  id: https://doi.org/10.1007/s10801-021-01049-3
+  relationship: background
+  note: Representation blocks for the lift spectrum. This bridge is explained in the paper.
+status:
+  scope: The formal object is a submodule of the nine binary coordinates. The proof includes the real
+    quadratic inequality, its equality case for one nonzero even mask, the exact exceptional set and
+    count, and the extremal classification. The translation to regular graph covers and the full characteristic
+    polynomial are conventional mathematical proofs. The other base sizes and subspace counts have
+    separate exact checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: K44.spectral_criterion
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: K44.even_admissible
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: K44.maximum_rank
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: K44.even_finrank
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: K44.unique_maximum_rank
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: K44.even_card
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: K44.pairwise_does_not_suffice
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: K44.bound_attained
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: K44.passing_card
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: K44.failure_iff
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: K44.admissible_iff
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: K44.extremal_classification
+    file: Solution.lean
+    sorry_count: 0
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    framework: ChatGPT
+    tool_setup: Earlier exploratory investigations of numerical diagonalization.
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: Codex
+    tool_setup: Lean 4.37.1, Mathlib, Lake, Comparator, con-ron, NanoDa, Python and LaTeX. Proof development,
+      computation and exposition.
+    prompting_notes: Strengthen the graph-cover results, rigorously verify them and prepare a submission.
+  notes: Cassandra Gustafson directed the research through natural-language questions and requested
+    the revisions. OpenAI systems generated arguments, manuscript text, Lean code, tests and comparisons.
+    The earlier exploratory work used ChatGPT. Exact historical model versions are unavailable.
+fidelity:
+  divergences: The formal object is a submodule of the nine binary coordinates. The proof includes
+    the real quadratic inequality, its equality case for one nonzero even mask, the exact exceptional
+    set and count, and the extremal classification. The translation to regular graph covers and the
+    full characteristic polynomial are conventional mathematical proofs. The other base sizes and
+    subspace counts have separate exact checks.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6)
+  notes: Separate AI-assisted checks covered the mathematics, code and statement alignment. Local
+    builds, axiom audits and Comparator checks on separately exported modules passed. No external
+    human review or hosted Palomar result is claimed. Originality is not established by these checks.
+alignment:
+  statements:
+  - source: Manuscript, result 3.1 and 3.3
+    lean: K44.spectral_criterion
+    module: Solution
+    status: proved
+    note: The real Gram test is equivalent to avoiding the explicit list of 17 codes.
+  - source: Manuscript, result 4.1
+    lean: K44.even_admissible
+    module: Solution
+    status: proved
+    note: Every nonzero even mask passes.
+  - source: Manuscript, result 4.1
+    lean: K44.maximum_rank
+    module: Solution
+    status: proved
+    note: An admissible space has dimension at most eight.
+  - source: Manuscript, result 4.1
+    lean: K44.even_finrank
+    module: Solution
+    status: proved
+    note: The even hyperplane has dimension eight.
+  - source: Manuscript, result 4.1
+    lean: K44.unique_maximum_rank
+    module: Solution
+    status: proved
+    note: Equality in dimension forces the even hyperplane.
+  - source: Manuscript, result 4.1
+    lean: K44.even_card
+    module: Solution
+    status: proved
+    note: The even space contains exactly 256 vectors.
+  - source: Manuscript, result 6.1
+    lean: K44.pairwise_does_not_suffice
+    module: Solution
+    status: proved
+    note: Masks 3, 5 and 14 pass separately and in pairs but fail in their nonzero total.
+  - source: Manuscript, result 5.1
+    lean: K44.bound_attained
+    module: Solution
+    status: proved
+    note: A nonzero even mask attains the real threshold on a nonzero vector. Multiplicity is proved
+      separately in the paper.
+  - source: Manuscript, result 3.3
+    lean: K44.passing_card
+    module: Solution
+    status: proved
+    note: Exactly 495 masks pass for the four-by-four base.
+  - source: Manuscript, result 3.1
+    lean: K44.failure_iff
+    module: Solution
+    status: proved
+    note: Failure means the zero mask or a normalized single-edge flip.
+  - source: Manuscript, result 4.1
+    lean: K44.admissible_iff
+    module: Solution
+    status: proved
+    note: A subspace is admissible exactly when it omits all edge masks.
+  - source: Manuscript, result 4.1
+    lean: K44.extremal_classification
+    module: Solution
+    status: proved
+    note: The sharp bound, its attainment and its unique equality case are assembled in one statement.

@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "K44.spectral_criterion",
+    "K44.even_admissible",
+    "K44.maximum_rank",
+    "K44.even_finrank",
+    "K44.unique_maximum_rank",
+    "K44.even_card",
+    "K44.pairwise_does_not_suffice",
+    "K44.bound_attained",
+    "K44.passing_card",
+    "K44.failure_iff",
+    "K44.admissible_iff",
+    "K44.extremal_classification"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

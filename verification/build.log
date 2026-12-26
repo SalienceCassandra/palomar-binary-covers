@@ -1,0 +1,15 @@
+⚠ [3584/3589] Built Challenge (892ms)
+warning: Challenge.lean:71:8: declaration uses `sorry`
+warning: Challenge.lean:74:8: declaration uses `sorry`
+warning: Challenge.lean:77:8: declaration uses `sorry`
+warning: Challenge.lean:80:8: declaration uses `sorry`
+warning: Challenge.lean:83:8: declaration uses `sorry`
+warning: Challenge.lean:87:8: declaration uses `sorry`
+warning: Challenge.lean:90:8: declaration uses `sorry`
+warning: Challenge.lean:96:8: declaration uses `sorry`
+warning: Challenge.lean:101:8: declaration uses `sorry`
+warning: Challenge.lean:104:8: declaration uses `sorry`
+warning: Challenge.lean:107:8: declaration uses `sorry`
+warning: Challenge.lean:111:8: declaration uses `sorry`
+✔ [3587/3589] Built Solution (12s)
+Build completed successfully (3589 jobs).

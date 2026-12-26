@@ -1,0 +1,17 @@
+normalized_mask,minimum_negatives,status,gram_polynomial,shifted_polynomial
+0,0,reject,1 -9 0 0,1 15 48 -64
+1,1,strict,1 -9 16 0,1 15 64 64
+2,1,strict,1 -9 16 0,1 15 64 64
+3,1,strict,1 -9 16 0,1 15 64 64
+4,1,strict,1 -9 16 0,1 15 64 64
+5,1,strict,1 -9 16 0,1 15 64 64
+6,2,strict,1 -9 24 -16,1 15 72 112
+7,2,strict,1 -9 24 -16,1 15 72 112
+8,1,strict,1 -9 16 0,1 15 64 64
+9,2,strict,1 -9 24 -16,1 15 72 112
+10,1,strict,1 -9 16 0,1 15 64 64
+11,2,strict,1 -9 24 -16,1 15 72 112
+12,1,strict,1 -9 16 0,1 15 64 64
+13,2,strict,1 -9 24 -16,1 15 72 112
+14,2,strict,1 -9 24 -16,1 15 72 112
+15,1,strict,1 -9 16 0,1 15 64 64
